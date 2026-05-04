@@ -2,7 +2,6 @@ import 'package:anim_search/providers/data_provider.dart';
 import 'package:anim_search/screens/anime_grid_screen.dart';
 import 'package:anim_search/types/category_type.dart';
 import 'package:flutter/material.dart';
-import 'package:material_floating_search_bar/material_floating_search_bar.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -12,6 +11,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
+  TextEditingController _searchController = TextEditingController();
 
   Future<void> getData(CategoryType category) async {
     await Provider.of<DataProvider>(context, listen: false)
@@ -27,8 +27,8 @@ class _HomeScreenState extends State<HomeScreen> {
       onTap: () {
         setState(() {
           _selectedIndex = myIndex;
-          getData(category);
         });
+        getData(category);
       },
       child: FittedBox(
         child: Container(
@@ -56,73 +56,55 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    getData(CategoryType.top);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: FloatingSearchAppBar(
-        colorOnScroll: Colors.white,
-        liftOnScrollElevation: 0,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
         elevation: 0,
-        hideKeyboardOnDownScroll: true,
-        title: Container(),
-        hint: 'Search anime or manga',
-        iconColor: Colors.orange,
-        autocorrect: false,
-        onFocusChanged: (isFocused) {
-          if (!isFocused) {
+        title: TextField(
+          controller: _searchController,
+          decoration: InputDecoration(
+            hintText: "Search anime or manga",
+            border: InputBorder.none,
+          ),
+          onSubmitted: (query) {
             setState(() {
-              getData(CategoryType.top);
+              _selectedIndex = 0;
             });
-          }
-        },
-        leadingActions: [
-          Padding(
-            padding: const EdgeInsets.only(left: 5),
-            child: IconButton(
-                icon: Icon(
-                  Icons.album_outlined,
-                  color: Theme.of(context).colorScheme.secondary,
-                ),
-                splashRadius: 25,
-                onPressed: () {
-                  setState(() {
-                    _selectedIndex = 0;
-                    getData(CategoryType.top);
-                  });
-                }),
+            searchData(query);
+          },
+        ),
+        iconTheme: IconThemeData(color: Colors.orange),
+      ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            height: 40,
+            margin: EdgeInsets.only(bottom: 10, top: 5),
+            child: ListView(
+              padding: EdgeInsets.symmetric(horizontal: 15),
+              scrollDirection: Axis.horizontal,
+              children: [
+                _buttonBuilder('Top', 0, CategoryType.top),
+                _buttonBuilder('Upcoming', 1, CategoryType.upcoming),
+                _buttonBuilder('Series', 2, CategoryType.series),
+                _buttonBuilder('Movies', 3, CategoryType.movie),
+                _buttonBuilder('OVA', 4, CategoryType.ova),
+                _buttonBuilder('Special', 5, CategoryType.special),
+              ],
+            ),
+          ),
+          Expanded(
+            child: AnimeGridPage(),
           ),
         ],
-        onSubmitted: (query) {
-          setState(() {
-            _selectedIndex = 0;
-            searchData(query);
-          });
-        },
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              height: 25,
-              margin: EdgeInsets.only(bottom: 10),
-              child: ListView(
-                padding: EdgeInsets.symmetric(horizontal: 15),
-                scrollDirection: Axis.horizontal,
-                children: [
-                  _buttonBuilder('Top', 0, CategoryType.top),
-                  _buttonBuilder('Upcoming', 1, CategoryType.upcoming),
-                  _buttonBuilder('Series', 2, CategoryType.series),
-                  _buttonBuilder('Movies', 3, CategoryType.movie),
-                  _buttonBuilder('OVA', 4, CategoryType.ova),
-                  _buttonBuilder('Special Release', 5, CategoryType.special),
-                ],
-              ),
-            ),
-            Expanded(
-              child: Container(
-                child: AnimeGridPage(),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

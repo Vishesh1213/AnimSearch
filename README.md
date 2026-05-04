@@ -1,5 +1,4 @@
-
- <h1 align="center">AnimSearch</h1>
+<h1 align="center">AnimSearch</h1>
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/60814961/125910859-e08eda30-4712-4d21-baed-95171321cd0a.png" width="23%"></img> 
@@ -11,10 +10,10 @@
 
 # AnimSearch
 
-an App for searching Anime and Manga created with Flutter with data from [Jikan](https://jikan.docs.apiary.io/#) API
+An application for searching Anime and Manga created with Flutter using data from the [Jikan](https://jikan.docs.apiary.io/#) API.
 
 ## UI Design
-UI Design inspired by :
+UI Design inspired by:
 - [Crunchyroll Anime](https://dribbble.com/shots/11101504-Crunchyroll-Anime) by [Nila](https://dribbble.com/nilaa)
 
 
@@ -40,8 +39,8 @@ UI Design inspired by :
 
 ## Contact
 
-- [Ariz Armeidi](https://github.com/ArizArmeidi/) | [Twitter](https://twitter.com/ArizArmeidi) | [Instagram](https://www.instagram.com/ariz.armeidi/)
-- If you find the content of this repository useful and you have some extra money, you can donate to me through [PayPal](https://www.paypal.com/paypalme/arizarmeidi)
+- **Vishesh Raijada**
+- GLA University, Mathura
 
 ## License
 Distributed under the MIT License. See `LICENSE` for more information.

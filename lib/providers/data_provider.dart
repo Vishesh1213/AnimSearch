@@ -51,26 +51,26 @@ class DataProvider with ChangeNotifier {
       print(searchList.length);
       isLoading = false;
       notifyListeners();
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.response) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.badResponse) {
         isError = true;
         errorMessage = 'An Error Has Occured Please Try Again';
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.connectTimeout) {
+      if (e.type == DioExceptionType.connectionTimeout) {
         isError = true;
         errorMessage = 'Your Connection has Timed Out';
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.receiveTimeout) {
+      if (e.type == DioExceptionType.receiveTimeout) {
         errorMessage = 'Unable to Connect to the Server';
         isError = true;
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.other) {
+      if (e.type == DioExceptionType.unknown) {
         errorMessage = 'Something Went Wrong\nPlease Check Your Connection';
         isError = true;
         notifyListeners();
@@ -95,26 +95,26 @@ class DataProvider with ChangeNotifier {
       searchList = tempData;
       isLoading = false;
       notifyListeners();
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.response) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.badResponse) {
         isError = true;
         errorMessage = 'An Error Has Occured Please Try Again';
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.connectTimeout) {
+      if (e.type == DioExceptionType.connectionTimeout) {
         isError = true;
         errorMessage = 'Your Connection has Timed Out';
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.receiveTimeout) {
+      if (e.type == DioExceptionType.receiveTimeout) {
         errorMessage = 'Unable to Connect to the Server';
         isError = true;
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.other) {
+      if (e.type == DioExceptionType.unknown) {
         errorMessage = 'Something Went Wrong\nPlease Check Your Connection';
         isError = true;
         notifyListeners();
@@ -137,26 +137,26 @@ class DataProvider with ChangeNotifier {
       await getRecommendationData(animeData.genreId);
       isLoading = false;
       notifyListeners();
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.response) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.badResponse) {
         isError = true;
         errorMessage = 'An Error Has Occured Please Try Again';
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.connectTimeout) {
+      if (e.type == DioExceptionType.connectionTimeout) {
         isError = true;
         errorMessage = 'Your Connection has Timed Out';
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.receiveTimeout) {
+      if (e.type == DioExceptionType.receiveTimeout) {
         errorMessage = 'Unable to Connect to the Server';
         isError = true;
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.other) {
+      if (e.type == DioExceptionType.unknown) {
         errorMessage = 'Something Went Wrong\nPlease Check Your Connection';
         isError = true;
         notifyListeners();
@@ -187,26 +187,26 @@ class DataProvider with ChangeNotifier {
       }
       isLoading = false;
       notifyListeners();
-    } on DioError catch (e) {
-      if (e.type == DioErrorType.response) {
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.badResponse) {
         isError = true;
         errorMessage = 'An Error Has Occured Please Try Again';
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.connectTimeout) {
+      if (e.type == DioExceptionType.connectionTimeout) {
         isError = true;
         errorMessage = 'Your Connection has Timed Out';
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.receiveTimeout) {
+      if (e.type == DioExceptionType.receiveTimeout) {
         errorMessage = 'Unable to Connect to the Server';
         isError = true;
         notifyListeners();
         return;
       }
-      if (e.type == DioErrorType.other) {
+      if (e.type == DioExceptionType.unknown) {
         errorMessage = 'Something Went Wrong\nPlease Check Your Connection';
         isError = true;
         notifyListeners();

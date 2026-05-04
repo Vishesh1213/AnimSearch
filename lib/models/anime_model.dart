@@ -36,7 +36,7 @@ class AnimeModel {
   });
 
   factory AnimeModel.fromJson(Map<String, dynamic> json) {
-    List genresList = json['genres'];
+    List genresList = json['genres'] ?? [];
     List tempGenresList = [];
     for (int i = 0; i < genresList.length; i++) {
       var genres = json['genres'][i]['name'];
@@ -47,9 +47,9 @@ class AnimeModel {
     return AnimeModel(
       malId: json['mal_id'] ?? 0,
       url: json['url'] ?? '',
-      imageUrl: json['images']['jpg']['image_url'] ?? '',
+      imageUrl: json['images']?['jpg']?['image_url'] ?? '',
       title: json['title'] ?? '',
-      trailerUrl: json['trailer']['url'] ?? '',
+      trailerUrl: json['trailer']?['url'] ?? '',
       titleEnglish: json['title_english'] ?? 'TBA',
       synopsis: json['synopsis'] ?? '',
       status: json['status'] ?? '',
@@ -60,7 +60,9 @@ class AnimeModel {
       rank: json['rank'] ?? 0,
       airingDate: json['aired']['string'] ?? '',
       genres: tempGenresList,
-      genreId: json['genres'][0]['mal_id'],
+      genreId: (json['genres'] != null && json['genres'].isNotEmpty)
+          ? json['genres'][0]['mal_id']
+          : 0,
     );
   }
 }
